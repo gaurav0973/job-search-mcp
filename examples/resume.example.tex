@@ -1,0 +1,56 @@
+% Replace everything with your own resume. Keep these commands so it can be tailored:
+% \section{...}, \resumeItem{...}, \resumeProjectHeading and "\textbf{Group}{: a, b, c}".
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[empty]{fullpage}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\newcommand{\resumeItem}[1]{\item\small{{#1}}}
+\newcommand{\resumeProjectHeading}[2]{\item \small #1 \hfill #2}
+\newcommand{\resumeItemListStart}{\begin{itemize}[nosep]}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}, nosep]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+\begin{document}
+\begin{center}
+  {\Huge Sample Person} \\
+  +91 00000 00000 $\vert$ \href{mailto:sample@example.com}{sample@example.com}
+\end{center}
+
+\section{Experience}
+\resumeSubHeadingListStart
+  \item \textbf{Example Company} -- Intern (Jan 2026 -- Mar 2026)
+  \resumeItemListStart
+    \resumeItem{Wrote \textbf{React} screens for the customer app.}
+    \resumeItem{Built \textbf{REST APIs} in \textbf{Node.js} with \textbf{PostgreSQL}.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Projects}
+\resumeSubHeadingListStart
+  \resumeProjectHeading{\textbf{Chat app} | React, Socket.IO}{2025}
+  \resumeItemListStart
+    \resumeItem{Live chat with typing indicators.}
+  \resumeItemListEnd
+
+  \resumeProjectHeading{\textbf{Deploy tool} | Python, Docker, AWS}{2025}
+  \resumeItemListStart
+    \resumeItem{Deploys containers to AWS with one command.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0in, label={}, nosep]
+  \small{\item{
+    \textbf{Web}{: React, Node.js, Socket.IO, REST APIs} \\
+    \textbf{Cloud}{: Git, Docker, AWS (EC2, S3)} \\
+    \textbf{Languages}{: JavaScript, Python, SQL}
+  }}
+\end{itemize}
+
+\section{Education}
+B.Tech in Computer Science, Example College (2022 -- 2026)
+\end{document}

@@ -1,0 +1,35 @@
+{
+  "name": "job-alert",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0"
+  },
+  "description": "Find new jobs and tailor your resume, as a CLI and an MCP server.",
+  "license": "UNLICENSED",
+  "bin": {
+    "job-alert": "bin/job-alert.js",
+    "job-alert-mcp": "src/mcp/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin",
+    "src",
+    "data",
+    "skills",
+    "examples",
+    ".claude-plugin"
+  ],
+  "scripts": {
+    "start": "node bin/job-alert.js",
+    "mcp": "node src/mcp/server.js",
+    "test": "node --test"
+  }
+}

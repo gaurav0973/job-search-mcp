@@ -1,0 +1,8 @@
+{
+  "name": "job-alert",
+  "version": "1.0.0",
+  "description": "Find new jobs at your companies and tailor your resume to each one.",
+  "mcpServers": {
+    "job-alert": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/src/mcp/server.js"] }
+  }
+}
