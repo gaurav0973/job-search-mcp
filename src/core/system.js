@@ -64,6 +64,14 @@ const crontabWithout = () => {
   return r.status === 0 ? r.stdout.split("\n").filter((l) => l && !l.includes("# job-alert")) : [];
 };
 
+/** A Windows script that runs a check without a window, using the same data folder as now. */
+export const hiddenLauncher = (script, home = DATA_DIR) => [
+  '\uFEFFSet shell = CreateObject("WScript.Shell")',
+  `shell.Environment("Process")("JOB_ALERT_HOME") = "${home}"`,
+  `shell.Run """${process.execPath}"" ""${script}"" run", 0, False`,
+  "",
+].join("\r\n");
+
 /** Schedules `job-alert run`. The program is copied so it keeps working if the folder moves. */
 export function installSchedule(everyMinutes = 30) {
   const app = path.join(DATA_DIR, "app");
@@ -85,6 +93,7 @@ export function installSchedule(everyMinutes = 30) {
 <plist version="1.0"><dict>
   <key>Label</key><string>com.jobalert.check</string>
   <key>ProgramArguments</key><array><string>${xml(process.execPath)}</string><string>${xml(script)}</string><string>run</string></array>
+  <key>EnvironmentVariables</key><dict><key>JOB_ALERT_HOME</key><string>${xml(DATA_DIR)}</string></dict>
   <key>StartInterval</key><integer>${minutes * 60}</integer>
   <key>StandardOutPath</key><string>${xml(output)}</string>
   <key>StandardErrorPath</key><string>${xml(output)}</string>
@@ -94,11 +103,11 @@ export function installSchedule(everyMinutes = 30) {
   } else if (process.platform === "win32") {
     // A small script runs node without flashing a console window.
     const vbs = path.join(app, "run-hidden.vbs");
-    fs.writeFileSync(vbs, `\uFEFFCreateObject("WScript.Shell").Run """${process.execPath}"" ""${script}"" run", 0, False\r\n`, "utf16le");
+    fs.writeFileSync(vbs, hiddenLauncher(script), "utf16le");
     r = run("schtasks", ["/Create", "/F", ...(minutes === 1440 ? ["/SC", "DAILY", "/ST", "09:00"] : ["/SC", "MINUTE", "/MO", String(minutes)]), "/TN", TASK, "/TR", `wscript.exe "${vbs}"`]);
   } else {
     const when = minutes === 1440 ? "0 9 * * *" : minutes === 60 ? "0 * * * *" : `*/${minutes} * * * *`;
-    const entry = `${when} "${process.execPath}" "${script}" run >> "${output}" 2>&1 # job-alert`;
+    const entry = `${when} JOB_ALERT_HOME="${DATA_DIR}" "${process.execPath}" "${script}" run >> "${output}" 2>&1 # job-alert`;
     r = run("crontab", ["-"], [...crontabWithout(), entry].join("\n") + "\n");
   }
   if (r.status !== 0) throw new Error(`Couldn't set up background checks (${(r.stderr || r.error?.message || "").trim()}).`);

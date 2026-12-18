@@ -32,7 +32,7 @@ export function loadConfig() {
     saved = JSON.parse(fs.readFileSync(CONFIG_PATH, "utf8").replace(/^\uFEFF/, ""));
     if (!saved || typeof saved !== "object" || Array.isArray(saved)) throw new SyntaxError("it isn't a settings object");
   } catch (e) {
-    if (e.code !== "ENOENT") throw new Error(`Couldn't read your settings in ${CONFIG_PATH} (${e.message}). Nothing was changed. Fix the file, or move it away to start again.`);
+    if (e.code !== "ENOENT") throw new Error(`Couldn't read your settings in ${CONFIG_PATH} (${e.message}). Nothing was changed. Fix the file, or move it away to start again.`, { cause: e });
   }
   return { ...structuredClone(DEFAULT_CONFIG), ...saved };
 }

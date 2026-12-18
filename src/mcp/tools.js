@@ -28,7 +28,7 @@ export function registerTools(server) {
   tool("get_status", "Saved profile, preferences, resume, and what is still missing. Call this first and ask the user for anything missing.", {}, () => app.status(), read);
 
   tool("set_profile", "Save what the user told you. Only the given fields change. Never fill in a value they did not give.", {
-    role: z.string().optional().describe("Preset numbers (1 software, 2 data/ML, 3 DevOps, 4 QA, 5 product, 6 hardware) or keywords, comma separated"),
+    role: z.string().optional().describe("Preset numbers (1 software, 2 data science, 3 DevOps, 4 QA, 5 product, 6 hardware, 7 AI/ML engineering) or keywords, comma separated"),
     experience,
     locations: z.string().optional().describe("Cities, comma separated; 'india' or 'anywhere'"),
     college: z.string().optional().describe("Used for alumni searches"),

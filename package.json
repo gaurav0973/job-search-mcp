@@ -8,7 +8,10 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "^2.6.0"
+    "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
   },
   "description": "Find new jobs and tailor your resume, as a CLI and an MCP server.",
   "license": "UNLICENSED",
@@ -30,6 +33,7 @@
   "scripts": {
     "start": "node bin/job-alert.js",
     "mcp": "node src/mcp/server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "lint": "eslint ."
   }
 }

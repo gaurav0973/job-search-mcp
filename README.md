@@ -47,7 +47,7 @@ Then ask, for example: "Watch Google, Amazon and Stripe for fresher software job
 
 ## Use it from the terminal
 
-Run `npm start`, or double-click `Job Alert (Windows).bat` or `Job Alert (Mac).command`. The first run asks a few questions.
+Run `npm start`, or double-click `start-windows.bat` or `start-mac.command`. The first run asks a few questions.
 
 | Command | What it does |
 |---|---|
@@ -112,7 +112,8 @@ src/sources/    one reader per kind of job site
 src/resume/     tailoring and resume page
 src/mcp/        MCP server and tools
 src/service.js  what the terminal and MCP server share
+src/services/   profile, companies, jobs, resume and alerts
 skills/         assistant skills
 data/           built-in companies
-test/           run with: npm test
+test/           run with: npm test, and npm run lint
 ```

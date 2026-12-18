@@ -1,16 +1,16 @@
 import https from "node:https";
 
-const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+// Every request says what it is. Never pretend to be a browser.
+const UA = "job-alert/1.0";
 export const TIMEOUT_MS = 30_000;
 const WORKDAY_GAP_MS = 4000; // Workday blocks fast clients; do not lower
 const WORKDAY_COOLDOWN_MS = 30 * 60_000;
 const workday = { queue: Promise.resolve(), last: 0, blockedUntil: 0 };
 
-// Workday refuses Node's fetch, and a browser name it can tell is false. It accepts
-// a plain request that says what it is.
+// Workday refuses Node's fetch, so its requests go through node:https.
 function workdayRequest(url, { method, headers, body }) {
   return new Promise((resolve, reject) => {
-    const req = https.request(url, { method, headers: { ...headers, "User-Agent": "job-alert/1.0" }, signal: AbortSignal.timeout(TIMEOUT_MS) }, (res) => {
+    const req = https.request(url, { method, headers: headers, signal: AbortSignal.timeout(TIMEOUT_MS) }, (res) => {
       let text = "";
       res.setEncoding("utf8");
       res.on("data", (chunk) => (text += chunk));

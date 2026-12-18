@@ -2,11 +2,12 @@ import { norm, words, hasPhrase, hasWords } from "./text.js";
 
 export const ROLE_PRESETS = [
   { menu: "Software engineering", label: "software engineer", roles: ["software engineer", "software developer", "software development engineer", "software dev engineer", "sde", "swe", "developer", "programmer", "member of technical staff", "mts", "backend engineer", "back end engineer", "frontend engineer", "front end engineer", "full stack", "fullstack", "mobile engineer", "android engineer", "ios engineer", "web engineer", "application engineer", "applications engineer", "platform engineer"] },
-  { menu: "Data / ML / AI", label: "data scientist", roles: ["data scientist", "data analyst", "data engineer", "machine learning", "ml engineer", "ai engineer", "applied scientist", "research scientist", "analytics engineer", "business intelligence", "bi engineer", "deep learning", "nlp", "computer vision", "genai", "llm", "ai ml", "ml ops", "mlops"] },
+  { menu: "Data science / Analytics", label: "data scientist", roles: ["data scientist", "data analyst", "data engineer", "applied scientist", "research scientist", "analytics engineer", "business intelligence", "bi engineer"] },
   { menu: "DevOps / Cloud / SRE / Security", label: "devops engineer", roles: ["devops", "site reliability", "sre", "cloud engineer", "infrastructure engineer", "platform engineer", "systems engineer", "network engineer", "security engineer", "devsecops", "cloud architect"] },
   { menu: "QA / Testing", label: "qa engineer", roles: ["qa", "quality assurance", "quality engineer", "test engineer", "sdet", "automation engineer", "tester", "test automation"] },
   { menu: "Product / Business / Analyst", label: "product manager", roles: ["product manager", "associate product manager", "apm", "business analyst", "product analyst", "program manager", "technical program manager"] },
   { menu: "Hardware / VLSI / Embedded", label: "hardware engineer", roles: ["vlsi", "asic", "design engineer", "verification engineer", "physical design", "rtl", "embedded", "firmware", "hardware engineer", "silicon", "analog", "dft", "fpga"] },
+  { menu: "AI / ML engineering", label: "AI engineer", roles: ["ai engineer", "machine learning", "ml engineer", "deep learning", "nlp", "computer vision", "genai", "generative ai", "llm", "ai ml", "ml ops", "mlops", "agentic"] },
 ];
 
 const SENIOR = ["senior", "sr", "staff", "principal", "lead", "manager", "director", "head", "architect", "vp", "vice president", "chief", "distinguished", "fellow"];
