@@ -28,7 +28,9 @@
     "data",
     "skills",
     "examples",
-    ".claude-plugin"
+    ".claude-plugin",
+    "scripts",
+    "INSTALL.md"
   ],
   "scripts": {
     "start": "node bin/job-alert.js",

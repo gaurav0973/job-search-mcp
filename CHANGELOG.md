@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- `scripts/install.js` and `INSTALL.md`, so an AI agent can install the server from the repository link.
 - Search choices: company sites, LinkedIn, Naukri, Indeed and Internshala, how recent, and how often.
 - Facts read from an uploaded resume, to confirm instead of retyping.
 - Lint, CI on Windows, macOS and Linux, and offline tests for every job site reader.

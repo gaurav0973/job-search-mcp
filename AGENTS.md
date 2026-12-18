@@ -2,9 +2,13 @@
 
 This is **Job Alert**, a Node.js (20+) job finder and resume tailor with a CLI and an MCP server. See README.md for the layout.
 
+## Installing it for a user
+
+Follow INSTALL.md.
+
 ## Helping a user run it
 
-If the `job-alert` MCP tools are available, follow `skills/job-search/SKILL.md` and `skills/tailor-resume/SKILL.md`. Otherwise run `npm install`, then use `node bin/job-alert.js --help`.
+If the `job-alert` MCP tools are available, follow `skills/job-search/SKILL.md` and `skills/tailor-resume/SKILL.md`. Otherwise install it (INSTALL.md), or use `node bin/job-alert.js --help`.
 
 ## Changing the code
 
